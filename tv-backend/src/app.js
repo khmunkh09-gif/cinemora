@@ -43,15 +43,3 @@ export function createApp({ allowedOrigins }) {
 
   return app;
 }
-
-// Vercel serverless default export - lazy initialization
-let vercelApp = null;
-
-export default async function handler(request, response) {
-  if (!vercelApp) {
-    const { getConfig } = await import("./config/env.js");
-    const config = getConfig();
-    vercelApp = createApp({ allowedOrigins: config.allowedOrigins });
-  }
-  return vercelApp(request, response);
-}
