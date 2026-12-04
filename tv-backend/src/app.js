@@ -45,7 +45,7 @@ export function createApp({ allowedOrigins }) {
 }
 
 // Vercel serverless default export - lazy initialization
-let vercelApp: ReturnType<typeof createApp> | null = null;
+let vercelApp = null;
 
 export default async function handler(request, response) {
   if (!vercelApp) {
