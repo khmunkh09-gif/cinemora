@@ -43,3 +43,11 @@ export function createApp({ allowedOrigins }) {
 
   return app;
 }
+
+// Vercel serverless default export
+import { getConfig } from "./config/env.js";
+
+const config = getConfig();
+const vercelApp = createApp({ allowedOrigins: config.allowedOrigins });
+
+export default vercelApp;
