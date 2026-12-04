@@ -13,7 +13,7 @@ export function getConfig() {
 
   const allowedOrigins = (process.env.API_ORIGINS || "http://localhost:3000")
     .split(",")
-    .map((origin) => origin.trim())
+    .map((origin) => origin.trim().replace(/\/+$/, ""))
     .filter(Boolean);
 
   return {

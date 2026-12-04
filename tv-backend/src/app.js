@@ -18,13 +18,19 @@ export function createApp({ allowedOrigins }) {
       error.status = 403;
       return callback(error);
     },
-    methods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Authorization", "Content-Type"],
+    credentials: true,
   };
 
   app.disable("x-powered-by");
-  app.use(helmet());
+  app.use(
+    helmet({
+      crossOriginResourcePolicy: { policy: "cross-origin" },
+    })
+  );
   app.use(cors(corsOptions));
+  app.options("/{*splat}", cors(corsOptions));
   app.use(express.json({ limit: "32kb" }));
 
   app.get("/health", (_request, response) => {
