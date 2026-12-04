@@ -18,7 +18,7 @@ export function createApp({ allowedOrigins }) {
       error.status = 403;
       return callback(error);
     },
-    methods: ["GET", "PATCH", "DELETE", "OPTIONS"],
+    methods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Authorization", "Content-Type"],
   };
 
